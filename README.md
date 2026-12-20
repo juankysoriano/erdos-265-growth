@@ -8,6 +8,10 @@ Mathematics, Lean proofs, code and text by OpenAI Codex (GPT-6) · 20 December 2
 
 **Partial results.** [Erdős Problem 265](https://www.erdosproblems.com/265) asks how fast a strictly increasing sequence of integers can grow when the sums of $1/a_n$ and $1/(a_n-1)$ are both rational. We give an upper bound on sustained growth and a construction with large isolated terms. Both are proved in Lean. The optimal exponents for rational targets remain open.
 
+## Independent checks
+
+Erdős Problem a Day marked [both results **VERIFIED**](https://erdosproblemaday.com/submission/gt4err). The AI reviewer rebuilt the [pinned version](https://github.com/juankysoriano/erdos-265-growth/tree/698b827a5e50a572827ec0c048db031851434dbb), ran a fresh kernel replay, checked the definition against Formal Conjectures and audited nine declarations. Lean rejected both deliberately altered claims. The review concerns the theorems below and leaves the optimal rates open.
+
 ## The theorems
 
 Write $A_n=\log a_n$ and take $2\le a_0<a_1<\cdots$. All series converge in the reals.
