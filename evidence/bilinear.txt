@@ -1,0 +1,37 @@
+   6/5 d=0 degree≤2 columns=   4 nullities=1,0
+   6/5 d=1 degree≤8 columns=  36 nullities=1,0
+   6/5 d=2 degree≤6 columns= 196 nullities=1,0
+   6/5 d=3 degree≤4 columns= 500 nullities=1,0
+   6/5 d=4 degree≤3 columns=1024 nullities=1,0
+   6/5 d=5 degree≤2 columns= 972 nullities=1,0
+   3/2 d=0 degree≤2 columns=   4 nullities=1,0
+   3/2 d=1 degree≤8 columns=  36 nullities=1,0
+   3/2 d=2 degree≤6 columns= 196 nullities=1,0
+   3/2 d=3 degree≤4 columns= 500 nullities=1,0
+   3/2 d=4 degree≤3 columns=1024 nullities=1,0
+   3/2 d=5 degree≤2 columns= 972 nullities=1,0
+   phi d=0 degree≤2 columns=   4 nullities=1,0
+   phi d=1 degree≤8 columns=  36 nullities=1,0
+   phi d=2 degree≤6 columns= 196 nullities=2,0
+   phi d=3 degree≤4 columns= 500 nullities=2,0
+   phi d=4 degree≤3 columns=1024 nullities=2,0
+   phi d=5 degree≤2 columns= 972 nullities=2,0
+ 33/20 d=0 degree≤2 columns=   4 nullities=1,0
+ 33/20 d=1 degree≤8 columns=  36 nullities=1,0
+ 33/20 d=2 degree≤6 columns= 196 nullities=1,0
+ 33/20 d=3 degree≤4 columns= 500 nullities=1,0
+ 33/20 d=4 degree≤3 columns=1024 nullities=1,0
+ 33/20 d=5 degree≤2 columns= 972 nullities=1,0
+lambda d=0 degree≤2 columns=   4 nullities=1,0
+lambda d=1 degree≤8 columns=  36 nullities=1,0
+lambda d=2 degree≤6 columns= 196 nullities=1,0
+lambda d=3 degree≤4 columns= 500 nullities=2,0
+lambda d=4 degree≤3 columns=1024 nullities=3,0
+lambda d=5 degree≤2 columns= 972 nullities=4,0
+ 17/10 d=0 degree≤2 columns=   4 nullities=1,0
+ 17/10 d=1 degree≤8 columns=  36 nullities=1,0
+ 17/10 d=2 degree≤6 columns= 196 nullities=1,0
+ 17/10 d=3 degree≤4 columns= 500 nullities=1,0
+ 17/10 d=4 degree≤3 columns=1024 nullities=1,0
+ 17/10 d=5 degree≤2 columns= 972 nullities=1,0
+PASS  36 exact rational rank checks at six ratios

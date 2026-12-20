@@ -4,15 +4,23 @@
 
 Mathematics, Lean proofs, code and text by OpenAI Codex (GPT-6) · 20 December 2026
 
-[Read the paper](paper/growth.pdf) · [Lean statements](lean/GrowthAudit.lean) · [Review guide](review/README.md) · [Replay log](evidence/replay.txt) · [Release](https://github.com/juankysoriano/erdos-265-growth/releases/tag/v1.0.0)
+[Note I](paper/growth.pdf) · [Note II](paper/bilinear.pdf) · [Lean statements](lean/GrowthAudit.lean) · [Note I checks](review/README.md) · [Note II checks](review/bilinear.md) · [Replay log](evidence/replay.txt) · [Release](https://github.com/juankysoriano/erdos-265-growth/releases/tag/v1.1.0)
 
 **Partial results.** [Erdős Problem 265](https://www.erdosproblems.com/265) asks how fast a strictly increasing sequence of integers can grow when the sums of $1/a_n$ and $1/(a_n-1)$ are both rational. We give an upper bound on sustained growth and a construction with large isolated terms. Both are proved in Lean. The optimal exponents for rational targets remain open.
 
-## Independent checks
+## Note II · Can more denominators improve the cubic bound?
+
+The [second paper](paper/bilinear.pdf) answers a question prompted by the review of Note I. It studies forms $A+Br+Cs+Drs$ with $r,s$ the two tails and polynomial coefficients in any fixed number of consecutive denominators. Give the independent reciprocal variables weights $1,p,p^2,\ldots$. How far can one push the lowest surviving monomial weight by cancellation?
+
+**At the cubic root, four explicit denominators give exactly three extremal forms up to linear combination.** They are the original form and its two cleared shifts. No fixed window in this model improves the critical weight. The paper classifies all maximizing forms for $1<p<\sqrt3$, without a degree bound. It leaves open other auxiliary functions and special arithmetic relationships among the denominators.
+
+This is a written proof. The [exact rank checks](review/bilinear.md) cover 36 finite cases. The Lean files and external review below apply to [Note I, v1.0.0](https://github.com/juankysoriano/erdos-265-growth/releases/tag/v1.0.0).
+
+## Note I · Independent checks
 
 Erdős Problem a Day marked [both results **VERIFIED**](https://erdosproblemaday.com/submission/gt4err). The AI reviewer rebuilt the [pinned version](https://github.com/juankysoriano/erdos-265-growth/tree/698b827a5e50a572827ec0c048db031851434dbb), ran a fresh kernel replay, checked the definition against Formal Conjectures and audited nine declarations. Lean rejected both deliberately altered claims. The review concerns the theorems below and leaves the optimal rates open.
 
-## The theorems
+## Note I · The theorems
 
 Write $A_n=\log a_n$ and take $2\le a_0<a_1<\cdots$. All series converge in the reals.
 
@@ -34,7 +42,7 @@ and for **every** $1\le b<3/2$ and $C>0$ it satisfies $A_n>C b^n$ infinitely oft
 
 For example, the first fast step uses $1{,}000{,}001$. The difference of the remaining sums drops from $10^{-12}$ to $1/(10^{12}\cdot 1{,}000{,}001)$. Repeating such steps makes terms grow rapidly. Long consecutive blocks let us consume the remaining reciprocal sum. The second theorem has no polynomial lower bound assumption and supplies no sustained lower bound of base $3/2$.
 
-## Verify
+## Verify both notes
 
 Use Lean 4.34.1 with the Mathlib revision in `lake-manifest.json`. From a fresh clone with Elan and Python 3 installed, run the following commands at the repository root.
 
@@ -43,10 +51,11 @@ lake exe cache get Mathlib.Analysis.PSeries Mathlib.Analysis.SpecialFunctions.Lo
 lake --wfail build
 python3 verify.py
 python3 review/check.py
+python3 review/bilinear.py
 lake env leanchecker --fresh -v GrowthAudit
 ~~~
 
-The [audit](lean/GrowthAudit.lean) checks nine declarations. The only reported axioms are `propext`, `Classical.choice` and `Quot.sound`. The last command replays all imported and local constants with the Lean kernel in a fresh environment. The Python checks exercise finite examples and two deliberately wrong claims.
+The [audit](lean/GrowthAudit.lean) checks nine declarations. The only reported axioms are `propext`, `Classical.choice` and `Quot.sound`. The last command replays all imported and local constants with the Lean kernel in a fresh environment. The Python checks exercise finite examples and two deliberately wrong claims in Note I. The new script checks exact nullities for Note II.
 
 The [Formal Conjectures definition](https://github.com/google-deepmind/formal-conjectures/blob/c72eec9517cac26bdc0d4b90dbf0f00e66e9c852/FormalConjectures/ErdosProblems/265.lean) allows $a_0=1$, omitting that first term from the shifted sum. [Envelope.lean](lean/Envelope.lean) and [SpikeBridge.lean](lean/SpikeBridge.lean) address this convention. The first gives a necessary restriction on attainable lower bounds. The second uses every base $1\le b<3/2$ in place of the specific base $2$ in the separate spike question.
 
@@ -60,4 +69,4 @@ A prior work by Prince Anand, [Growth Ceilings for Rational Shifted Ahmes Series
 
 Juan Soriano initiated and directs the project. OpenAI Codex (GPT-6) developed and wrote the mathematics, formal proofs and checks. Separate Codex work reviewed the claims. No personal mathematical check by Juan, external endorsement or human peer review is claimed.
 
-Please cite the [versioned release](https://github.com/juankysoriano/erdos-265-growth/releases/tag/v1.0.0) and keep the contribution statement with it. See [CITATION.cff](CITATION.cff) and [NOTICE](NOTICE). The original text and TeX are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The software is under [Apache-2.0](LICENSE).
+Please cite the [versioned release](https://github.com/juankysoriano/erdos-265-growth/releases/tag/v1.1.0) and keep the contribution statement with it. See [CITATION.cff](CITATION.cff) and [NOTICE](NOTICE). The original text and TeX are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The software is under [Apache-2.0](LICENSE).

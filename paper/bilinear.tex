@@ -1,0 +1,230 @@
+% CC BY 4.0. See the contribution statement on the last page.
+\input{layout.tex}
+\newcommand{\shortname}{Bilinear auxiliary forms}
+\fancyfoot[L]{\footnotesize\color{muted}20 December 2026\quad v1.1.0\quad
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\hypersetup{pdftitle={How much can a longer bilinear window cancel?},
+pdfsubject={Formal orders of bilinear auxiliary forms for Erdős Problem 265}}
+\newcommand{\firstnote}{\href{\repo/blob/698b827a5e50a572827ec0c048db031851434dbb/paper/growth.pdf}{Note I}}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\ord}{\nu}
+\newcommand{\ph}{\varphi}
+\begin{document}
+\startpaper{NOTE II\quad·\quad FORMAL CANCELLATION}{How much can a longer\\bilinear window cancel?}
+
+\textbf{Abstract.} In \firstnote{} we obtained a cubic upper bound on the sustained growth of denominators in two rational reciprocal series. Can one improve the bound by adding more consecutive denominators to the same type of auxiliary integer? We classify the largest formal order at every geometric ratio between $1$ and $\sqrt3$. The answer changes at the golden ratio and at the cubic root from Note~I. At the cubic root every extremal expression is a linear combination of cleared shifts of the original one.
+
+\section{1\quad The question}
+
+Let $2\le a_0<a_1<\cdots$ be integers with $\sum 1/a_i$ and $\sum 1/(a_i-1)$ rational. The growth of these denominators is the subject of \href{\fc}{Erdős Problem 265}. Write $A_i=\log a_i$. Let $\lambda=1.6776506988\ldots$ be the unique root greater than one of
+\[
+  2\lambda^3=3\lambda^2+1.
+\]
+Note~I proves that $A_n\le C\lambda^n$ infinitely often. A question from \href{https://erdosproblemaday.com/submission/gt4err}{Erdős Problem a Day} motivated a closer look at the auxiliary integer used there.
+
+Suppose $A_{n+1}/A_n\to p>1$. Let $r,s$ be the tails beginning at $n$ and $X,Y$ the respective products of all preceding denominators, including the fixed denominators of the two rational sums. Then $Xr,Ys$ are integers and
+\begin{equation}\label{ordinary}
+  \frac{\log(XY)}{A_n}\ \longrightarrow\ h(p)=\frac{2}{p-1}.
+\end{equation}
+Indeed, for each fixed $j>0$, $A_{n-j}/A_n\to p^{-j}$. Beyond a fixed initial segment the terms are bounded by a summable geometric series. The same holds for $\log(a_{n-j}-1)/A_n$.
+
+For any polynomial coefficients in a fixed window $a_n,\ldots,a_{n+d-1}$, the expression $A+Br+Cs+Drs$ becomes integral on multiplying by $XY$ and a fixed integer clearing rational constants. We ask how far the least formal monomial weight can be raised by cancellation. Section~2 states the exact answer. Bounds using special arithmetic relations among the $a_i$, or higher powers of $r,s$, are outside this model.
+
+\newpage
+\section{2\quad Exact orders}
+
+Use independent variables $x_i$ of weights $p^i$ for $i\ge0$, with $1<p<\sqrt3$. Reindex the window to start at zero and set
+\[
+ a_i=x_i^{-1},\qquad r_i=\sum_{j\ge i} x_j,\qquad
+ s_i=\sum_{j\ge i}\frac{x_j}{1-x_j},\qquad (r,s)=(r_0,s_0).
+\]
+Let $\ord$ denote the least weight of a nonzero monomial after expansion at zero, with $\ord(0)=+\infty$. The space to be studied is
+\[
+ \calB_d=\{A+Br+Cs+Drs:A,B,C,D\in\QQ[a_0,\ldots,a_{d-1}]\}.
+\]
+There is no degree bound on the coefficients. Write $K=r-s+rs$. For $a=a_i,b=a_{i+1}$ put
+\begin{align*}
+ F_i&=4-(2ab+a+b-2)r_i+(2ab-3a-3b+2)s_i\\
+    &\hspace{22mm}+(2ab-a-b+1)r_i s_i,\qquad
+ G_i=\left(\prod_{j<i}a_j(a_j-1)\right)F_i .
+\end{align*}
+Substituting $r_i=r-\sum_{j<i}1/a_j$ and its analogue for $s_i$ gives $G_i\in\calB_{i+2}$. In particular $G_0=F_0$. Let $\ph=(1+\sqrt5)/2$ and $w=2p^2-p-1$.
+
+\thm{Theorem}For $d=0,1$ the maximum order of a nonzero form in $\calB_d$ is $1+p$, attained only by multiples of $K$. For $d\ge2$ the following table gives the maximum order and a basis for the subspace of forms of at least that order.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Ratio & Maximum order & Basis\\
+\midrule
+$1<p<\ph$ & $1+p$ & $K$\\
+$p=\ph$ & $1+p=w$ & $K,F_0$\\
+$\ph<p<\lambda$ & $w$ & $F_0$\\
+$p=\lambda$ & $w=h(p)$ & $G_0,\ldots,G_{d-2}$\\
+$\lambda<p<\sqrt3$ & $h(p)+p^{d-2}(w-h(p))$ & $G_{d-2}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In particular the maximum is strictly below $h(p)$ for every $p<\lambda$ in this interval. At $p=\lambda$, a window of four explicit denominators gives only $G_0,G_1,G_2$. Counting three explicit denominators and a residual tail gives $G_0,G_1$. Neither choice can force a weight above $h(p)$.
+
+\newpage
+\section{3\quad Initial terms and leading coefficients}
+
+Below any fixed weight the series considered have only finitely many monomials. Negative powers are bounded and occur in finitely many variables. Initial forms are finite Laurent polynomials, whose ring has no zero divisors, so orders add under multiplication.
+
+The diagonal terms in $K=r-s+rs$ cancel. The two ordered pairs of indices $0,1$ contribute the initial form $2x_0x_1$. Also $s-r$ begins with $x_0^2$. Thus the basis
+\[
+  1,\quad r,\quad s-r,\quad K
+\]
+has distinct orders $0,1,2,1+p$. This proves the theorem for $d=0$. Formal substitution is injective for any $d$. Indeed, clear the first $d$ terms and express the result in the corresponding basis at index $d$. This is an invertible change over the field of rational functions in the first $d$ variables. Distinct basis elements have distinct initial tail monomials, and coefficients use disjoint variables. Even at equal numerical weights these monomials cannot cancel.
+
+\subhead{The two-denominator example}Now $a=a_0$, $b=a_1$. With $u=r_2$, $v=s_2$, direct substitution gives
+\begin{align*}
+ F_0={}&(a+b-1)\left(\frac1{a(a-1)}+\frac1{b(b-1)}\right)u\\
+ &+(a-1)(b-1)(2+1/a+1/b)(v-u)+(2ab-a-b+1)uv.
+\end{align*}
+The first term has order $2-p+p^2$, exceeding $w$ by $3-p^2>0$. Each of the other terms starts with $2x_0^{-1}x_1^{-1}x_2^2$. Hence $\ord(F_0)=w$. The initial form of $G_i$ is
+\[
+  4\left(\prod_{j<i} x_j^{-2}\right)x_i^{-1}x_{i+1}^{-1}x_{i+2}^2 .
+\]
+These monomials are distinct and also differ from the initial monomial of $K$. Their weights are $h(p)+p^i(w-h(p))$. In particular no scalar combination can cancel the tied initial terms in either equality case of the table.
+
+\subhead{The leading coefficient}Write $r'=r_1$, $s'=s_1$ and let $\ord'$ measure tail orders with $x_1$ reset to weight one. If $P$ has degree $m$ in $a$ with coefficient form $P_m$, the coefficient of $x_0^{-m}$ after substitution is $P_m(r',s')$. Different powers of $x_0$ cannot cancel. For $d\ge1$ this gives
+\begin{equation}\label{leading}
+ \ord(P)\le p\ord'(P_m)-m ,
+\end{equation}
+also when $m=0$. Here and below $P_i$ uses the remaining denominators.
+
+\newpage
+\section{4\quad Three reductions}
+
+\subhead{One tail}Every nonzero $A+Br$ or $A+Cs$ has order at most one. Among these, order strictly above $p-1$ forces a scalar multiple of $r$ or $s$, respectively. Induct on the number of denominators, starting with the constant basis. For $m\ge1$, \eqref{leading} gives order at most $p-m$. For $m=0$ the coefficient of $x_0$ is $B$ or $C$. A nonconstant polynomial in the remaining denominators has reset order at most $-1$. Thus positive order forces this coefficient to be constant, then $A=0$.
+
+If $0<t\le p-1$ and $(t+1)/p>p-1$, the respective spaces of order at least $t$ are spanned by
+\[
+ r,\ ar-1,\qquad\text{or}\qquad s,\ (a-1)s-1.
+\]
+For $m\ge1$ we must have $m=1$. The lead has order at least $(t+1)/p>p-1$. Subtract the corresponding multiple of $ar-1$ or $(a-1)s-1$, each of order $p-1$. The case $m=0$ applies to the remainder. For no explicit denominators omit the second generator.
+
+\subhead{Partial fractions}For $P=P_0+aP_1$ write $P_i=A_i+B_i r+C_i s+D_i rs$. Direct substitution gives
+\[
+ P=aP_1(r',s')+T+\frac{U}{a}+\frac{V}{a-1},
+\]
+where
+\begin{align*}
+ T&=P_0(r',s')+B_1+C_1+D_1(r'+s'),\\
+ U&=B_0+D_0(s'-1),\qquad V=C_0+C_1+(D_0+D_1)(1+r').
+\end{align*}
+The coefficients at $x_0,x_0^2$ are $U+V,V$. Thus $\ord(P)\ge z$ implies
+\begin{equation}\label{res}
+\begin{aligned}
+ \ord'(P_1)&\ge(z+1)/p, &\ord'(T)&\ge z/p,\\
+ \ord'(U+V)&\ge(z-1)/p,&\ord'(U),\ord'(V)&\ge(z-2)/p .
+\end{aligned}
+\end{equation}
+
+\subhead{Linear forms}For $D=0$, order at least two forces a scalar multiple of $r-s$. Induct on $d$ from the constant basis. By~\eqref{leading}, $m\ge2$ gives at most $2p-2<2$. Apply~\eqref{res} at $z=2$. Then $B_0$ and $C_0+C_1$ are opposite constants. Subtract $B_0(r'-s')$ from $T$, leaving a one-tail form of order above one, since $2/p>1$. It vanishes. Hence $C_0=-B_0$, $A_0+B_1+C_1=0$ and $C_1=0$. Now $P_1$ is a one-tail form of order at least $3/p>1$, hence zero. This proves the claim and the upper bound two for nonzero linear forms.
+
+\newpage
+\section{5\quad The part of degree at most one}
+
+For $d=1$ test at order $1+p$. A degree $m\ge2$ in $a$ would give at most $p(1+p)-2<1+p$ by~\eqref{leading}. In~\eqref{res} the residues have positive order and constant coefficients, so $U=\alpha s'$ and $V=\gamma r'$. Consequently $B_0=D_0=\alpha$, $D_1=\gamma-\alpha$ and $C_0+C_1=-\gamma$. The form $P_1$ has constant coefficients and order at least $(p+2)/p>2$, hence equals $D_1K$ in coefficient notation. Thus
+\[
+ P=A_0+(\alpha+(\gamma-\alpha)a)K .
+\]
+The three possible orders $0,1+p,p$ force $A_0=0$ and $\gamma=\alpha$.
+
+Assume $d\ge2$ and let
+\[
+ W=\max\{1+p,w\},\qquad t=(W-2)/p,\qquad B_*=(W+1)/p.
+\]
+We have $(p-1)/p\le t\le p-1$ using $p^2<3$. Also $(t+1)/p>p-1$ since $p^3-p^2-2p+1$ is convex and negative at both ends of $[1,\sqrt3]$. Moreover $B_*\ge1+2/p>2$, $B_*\ge2p-1$ and $(B_*+1)/p\ge2$, strictly if $p<\ph$.
+
+Suppose $P=P_0+aP_1$ has order at least $W$. Apply the one-tail classification to $U,V$ from~\eqref{res}. Since $\ord'(U+V)\ge(W-1)/p\ge1$, the initial terms of order $p-1$ must cancel. Both cleared tails start with $x_1^{-1}x_2$, so
+\[
+ U=\alpha s'+\beta((b-1)s'-1),\qquad V=\gamma r'-\beta(br'-1).
+\]
+Comparing polynomial coefficients gives
+\begin{equation}\label{coefs}
+\begin{aligned}
+ D_0&=\alpha+\beta(b-1), &D_1&=\gamma-\alpha+\beta-2\beta b,\\
+ B_0&=D_0-\beta, & C_0+C_1&=\beta-\gamma+\beta b .
+\end{aligned}
+\end{equation}
+Write $D_1=g+zb$ with $z=-2\beta$. We have $\ord'(P_1)\ge B_*$. A degree of two or more in $b$ would have a linear leading form since $D_1$ is affine. The linear upper bound and~\eqref{leading} give at most $2p-2<B_*$. Thus $P_1=P_{10}+bP_{11}$ with coefficient forms in the remaining denominators.
+
+Apply~\eqref{res} at this new split with threshold $B_*$. The lead has order at least $(B_*+1)/p\ge2$ in the variables beginning at $x_2$ with weights reset. Subtract $zK$ there and apply the linear classification. As a coefficient identity this gives
+\[
+ P_{11}(r',s')=z(r'-s'+r's')+\delta(r'-s'),
+\]
+with $\delta=0$ if $p<\ph$, since then the reset order is strictly above two.
+
+\newpage
+\section{6\quad Completing the classification}
+
+The new residues have positive order since $B_*>2$. Their coefficients of $s_2,r_2$ are the constants $g,g+z$. Thus the pure polynomial parts vanish. Writing $B_1=B_{10}+bB_{11}$ and likewise for $C_1$, we obtain
+\[
+ B_{10}=g,\qquad C_{10}+C_{11}=-g-z.
+\]
+As $A_{11}=0$, we have
+\[
+ P_1(r',s')=A_{10}+(g+zb)(r'-s'+r's')+\delta\big(br'-(b-1)s'\big).
+\]
+Both terms after $A_{10}$ have positive order when nonzero, so $A_{10}=0$. The identity
+\[
+ br'-(b-1)s'=b(r_2-s_2)+s_2
+\]
+shows that this difference begins with $x_2$ of reset weight $p$, since $2p-1>p$. Also $b(r'-s'+r's')$ begins with $2x_2$. Hence $2z+\delta=0$ since $B_*>p$. In particular $\beta=0$ below $\ph$.
+
+Insert these coefficients into~\eqref{coefs} to obtain
+\[
+ P=(A_0+4\beta)+(\alpha+(\gamma-\alpha)a)K-\beta F_0.
+\]
+The first term has nonpositive order unless zero, and $aK$ has order $p$. Below $\ph$ the last term is absent, and at or above $\ph$ it has order $w\ge1+p$ when present. Thus $A_0=-4\beta$ and $\gamma=\alpha$. Comparing $1+p$ with $w$ gives precisely the extremal lines for degree at most one, with their span at equality. All nonzero survivors have order $W$.
+
+\subhead{Higher degrees}Induct on $d$. For $d=2$, $m\ge2$ gives order at most $p(1+p)-2<1+p$ by the one-denominator result. For $d\ge3$ let $W_{d-1}$ denote the previous maximum. A degree $m\ge2$ gives at most $pW_{d-1}-2$.
+
+For $p<\lambda$ we have $(p-1)W<2$, so this is strictly below $W$. At $p=\lambda$ it is $W$, while for $p>\lambda$ it is strictly above $W$ and equals the proposed maximum $W_d$ in the table. In either of the latter cases an extremizer of degree at least two must have degree exactly two and extremal lead $P_2$. Subtract
+\[
+ a(a-1)P_2\left(r-\frac1a,s-\frac1{a-1}\right).
+\]
+This polynomial has the same lead and is a combination of the shifted generators, of order $pW_{d-1}-2$. The remainder has degree at most one. Above $\lambda$ it must vanish. At $\lambda$ only a multiple of $F_0$ can remain. Section~3 supplies independence and attainment in every case.\proofend
+
+\newpage
+\section{7\quad Verification and scope}
+
+\subhead{Independent finite check}The \href{\repo/blob/v1.1.0/review/bilinear.py}{rank calculation} takes a different route from the proof. Let $D_d=\prod_{j<d}a_j(a_j-1)$. Clear the first $d$ terms of each series at once and expand $D_dP$ in the basis
+\[
+ 1,\quad r_d,\quad s_d-r_d,\quad K_d=r_d-s_d+r_ds_d.
+\]
+Write $w_j$ for $0,1,2,1+p$ in order. A coefficient monomial $\prod_{i<d}a_i^{e_i}$ at basis index $j$ contributes the following initial weight after division by $D_d$
+\[
+  \sum_{i<d}(2-e_i)p^i+w_jp^d.
+\]
+Distinct coefficient monomials, including the basis label, give distinct initial Laurent monomials. Thus testing order at least a threshold amounts to setting every coefficient below it equal to zero. For a strict inequality include the coefficients at equality as well.
+
+The script computes the two nullities by elimination over the rationals. It compares weights using exact polynomial reduction and rational brackets for $\ph$ and $\lambda$. At the cubic root the dimensions of the two spaces are as follows. Here $W_d$ is the maximum in Section~2.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$d$ & Degree cap per variable & Columns & $\ord\ge W_d$ & $\ord>W_d$\\
+\midrule
+0 & 2 & 4 & 1 & 0\\
+1 & 8 & 36 & 1 & 0\\
+2 & 6 & 196 & 1 & 0\\
+3 & 4 & 500 & 2 & 0\\
+4 & 3 & 1024 & 3 & 0\\
+5 & 2 & 972 & 4 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Five other ratios, including $\ph$, are also checked.
+
+\subhead{Limits}This is a written theorem about formal series. It gives no new optimal growth rate for the original rational sequences. Cancellation between different leading monomials on a particular sequence, extra divisibility and nonlinear auxiliary forms all remain possible. The Lean proofs and the \href{https://erdosproblemaday.com/submission/gt4err}{external review} of \firstnote{} concern the earlier claims only.
+
+\subhead{Contributions}Juan Soriano (@juankysoriano) initiated and leads the project. OpenAI Codex (GPT-6) developed and wrote the proof, code and article. Separate Codex work reviewed the mathematics. A related \href{\anand}{record by Prince Anand} was restricted when checked. No priority or human peer review is claimed.
+\end{document}
