@@ -1,0 +1,147 @@
+Uniform growth and isolated spikes in Erdős Problem 265
+Public source replay from an empty project build directory.
+Dependencies use a prefilled Mathlib cache at the manifest revision.
+All commands below are run from the project root.
+2026-12-20T03:20:38Z
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
+Python 3.14.3
+== Mathlib revision ==
+d13f23b723b8a846827a245b89c10fc7d3f11612
+== Source SHA-256 ==
+3ff33717ec1b032464fd753c3b25b734919512e43da08884264b102e4a79cc14  .gitignore
+8dadd9869d68f9976900031bda2fcb836e1d8060b49c94f8529221be55824754  README.md
+258f62054dc5d38011d2d842ab586291d464050e9c6a5a9988feafde085aafcd  CITATION.cff
+cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  LICENSE
+b5ddbe929e87d670fad70dfb987f70fab5c5d69124b019470c6d1aa17d362b15  NOTICE
+baf9b140db674b8dd23fcb29649a47c62d3b411b5d0ac7ab65e7f76c93dd467d  verify.py
+5aa8af7105ee1cb798f9abc15628a34c5fff8d1db86ee2d6045e65264ddb871f  lake-manifest.json
+ceb199a9de067d4f4a26205c83f0fcfffbb65d5282404c872da11bf4222a2ef5  lakefile.toml
+d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b  lean-toolchain
+5682b312243428c63bebd9aeab45099aaa209f43ed07d5085cfbcea1a2c2945d  review/README.md
+7bf1dd71ad5a147f5281aca3ac8576f75b3056e92cd6c03a8a3e19f0d72f0781  review/check.py
+d5eacc6609f2c642a1bc57404d19f35555a9d7033295b85b1508e7be42f7d80f  paper/layout.tex
+297fc6fd66a2d302c33eeec5f191e690008a4f6e1435ce0adf32d6ca365d185e  paper/growth.tex
+5ca9dc725347adb9fd5fbb167942eb5c14d19dd6490a1acbba3cb792be86bc73  paper/growth.pdf
+9462d5894e310e1d32a8aa29b4a93e84c83b876b96ac916b026a76930e6ff2b9  lean/Cubic.lean
+8758dc1c07f868c86b2b2f1a833960eaf33eb181084729bf22f10c7dd75b75e0  lean/Dense.lean
+62f59ba3aea9ac88526ff7d3114d16a2833bb47930628c76abdb635570a2ca46  lean/Envelope.lean
+a4ab2b9db7314256c1e72ea26f50c6f76ea78ca73d83f61c0e136699dffb7270  lean/Estimates.lean
+87b3f9bf544e61da09ff54d08aa96b8f8202d542770ac0459316e77bf6ac4317  lean/Growth.lean
+64a9225e309dc09100db649d935786d9a059387e526d1120a296dac8598a9b92  lean/GrowthAudit.lean
+437c3ccead4a34f514b0b2d321ea27975fdede7c9c4d1d7d5ca7b66fffb8da33  lean/InfiniteSpikes.lean
+59a531040b164513c65ebd32196df55e27e650ff16ddccccef888f24090cd66e  lean/Prefixes.lean
+561a86c068fe72a96815af44c72d5119106f6e13a644c7a88496450919df2d7a  lean/Residuals.lean
+634eebbb314391ed9a9946629b3f8158e8ddb0ee487565ab853e7d78d7b85adf  lean/Restart.lean
+abdd04bcd0d0f255024ba144daa734a5bdc1573844e0a4be4e44a09acdbb5e0a  lean/SpikeBridge.lean
+d0ed7c543735bf67f2e8c6b7557b3a7840a2728761ec4945f062b51966b3ec2c  lean/SpikeCore.lean
+fe026fb3f60dd62fed2a3ce81c49e216e7139abbc9f5ebeb52501403f0329904  lean/Tails.lean
+== lake --wfail build ==
+✔ [2384/2397] Built Tails (3.2s)
+✔ [2385/2397] Built Residuals (3.4s)
+✔ [2386/2397] Built SpikeCore (4.9s)
+✔ [2387/2397] Built Estimates (3.2s)
+✔ [2388/2397] Built Dense (3.6s)
+✔ [2389/2397] Built Cubic (3.2s)
+✔ [2390/2397] Built Prefixes (3.3s)
+✔ [2391/2397] Built Restart (3.7s)
+✔ [2392/2397] Built InfiniteSpikes (3.1s)
+✔ [2393/2397] Built Growth (3.3s)
+✔ [2394/2397] Built Envelope (10s)
+✔ [2395/2397] Built SpikeBridge (3.3s)
+ℹ [2396/2397] Built GrowthAudit (3.2s)
+info: lean/GrowthAudit.lean:3:0: 'Shifted.root_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/GrowthAudit.lean:4:0: 'Shifted.root_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/GrowthAudit.lean:5:0: 'Shifted.pair_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/GrowthAudit.lean:6:0: 'Shifted.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/GrowthAudit.lean:7:0: 'Shifted.shifted_denominator_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/GrowthAudit.lean:8:0: 'Shifted.frequently_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/GrowthAudit.lean:9:0: 'Erdos265.envelope_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/GrowthAudit.lean:10:0: 'Spikes.prescribed_spikes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/GrowthAudit.lean:11:0: 'Erdos265.subcritical_spikes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/GrowthAudit.lean:12:0: Spikes.prescribed_spikes :
+  ∃ a,
+    StrictMono a ∧
+      2 ≤ a 0 ∧
+        HasSum (fun n => 1 / ↑(a n)) ↑(1 / 100) ∧
+          HasSum (fun n => 1 / (↑(a n) - 1)) ↑(1 / 100 + 1 / 10 ^ 12) ∧
+            ∀ (b : ℝ), 1 ≤ b → b < 3 / 2 → ∀ (C : ℝ), ∃ᶠ (n : ℕ) in Filter.atTop, C * b ^ n < Real.log ↑(a n)
+info: lean/GrowthAudit.lean:13:0: Erdos265.subcritical_spikes :
+  ∃ a,
+    Erdos265.IsRationalPairSequence a ∧
+      ∀ (b : ℝ), 1 ≤ b → b < 3 / 2 → ∀ (c : ℝ), 1 < c → ∃ᶠ (n : ℕ) in Filter.atTop, c ^ b ^ n < ↑(a n)
+info: lean/GrowthAudit.lean:14:0: Shifted.shifted_denominator_ceiling (a : ℕ → ℕ) (ha : StrictMono a) (ha₂ : 2 ≤ a 0)
+  (h₁ : ∃ q, HasSum (fun n => 1 / ↑(a n)) ↑q) (h₂ : ∃ s, HasSum (fun n => 1 / (↑(a n) - 1)) ↑s) (b : ℝ) (hb : 1 < b)
+  (he : 2 * b ^ 3 = 3 * b ^ 2 + 1) :
+  ¬Filter.Tendsto (fun n => ↑(a n) ^ (1 / b ^ n)) Filter.atTop Filter.atTop ∧
+    (∀ (d : ℝ), b < d → ∃ᶠ (n : ℕ) in Filter.atTop, Real.log ↑(a n) < d ^ n) ∧
+      ∀ (c p : ℝ),
+        0 < c →
+          1 < p →
+            (∀ᶠ (n : ℕ) in Filter.atTop, c * ↑n ^ p ≤ ↑(a n)) → ∃ C, 0 < C ∧ ∀ (n : ℕ), Real.log ↑(a n) ≤ C * b ^ n
+info: lean/GrowthAudit.lean:15:0: Erdos265.envelope_bound (f : ℕ → ℕ)
+  (attained : ∃ a, Erdos265.IsRationalPairSequence a ∧ ∀ᶠ (n : ℕ) in Filter.atTop, f n ≤ a n) (b : ℝ) (hb : 1 < b)
+  (he : 2 * b ^ 3 = 3 * b ^ 2 + 1) :
+  (∃ C, 0 < C ∧ ∃ᶠ (n : ℕ) in Filter.atTop, ↑(f n) ≤ Real.exp (C * b ^ n)) ∧
+    ∀ (c p : ℝ),
+      0 < c →
+        1 < p →
+          (∀ᶠ (n : ℕ) in Filter.atTop, c * ↑n ^ p ≤ ↑(f n)) →
+            ∃ C, 0 < C ∧ ∀ᶠ (n : ℕ) in Filter.atTop, ↑(f n) ≤ Real.exp (C * b ^ n)
+Build completed successfully (2397 jobs).
+== python3 verify.py ==
+PASS  polynomial coefficients (constant, u, v-u, uv)
+PASS  25704 finite rational tail tests
+PASS  propagation certificates and strict cubic comparisons
+PASS  first fast step 1000001 difference left 1/1000001000000000000
+PASS  fast terms 1 dense length 6264415785862
+PASS  fast terms 2 dense length 65 digits
+PASS  fast terms 1 dense length 199 digits
+PASS  256 additional dense blocks and the exact-integer endpoint
+== python3 review/check.py --upstream [pinned source] ==
+PASS  upstream definition and docstring agree byte for byte
+'Shifted.root_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifted.root_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifted.pair_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifted.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifted.shifted_denominator_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifted.frequently_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos265.envelope_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spikes.prescribed_spikes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos265.subcritical_spikes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spikes.prescribed_spikes :
+  ∃ a,
+    StrictMono a ∧
+      2 ≤ a 0 ∧
+        HasSum (fun n => 1 / ↑(a n)) ↑(1 / 100) ∧
+          HasSum (fun n => 1 / (↑(a n) - 1)) ↑(1 / 100 + 1 / 10 ^ 12) ∧
+            ∀ (b : ℝ), 1 ≤ b → b < 3 / 2 → ∀ (C : ℝ), ∃ᶠ (n : ℕ) in Filter.atTop, C * b ^ n < Real.log ↑(a n)
+Erdos265.subcritical_spikes :
+  ∃ a,
+    Erdos265.IsRationalPairSequence a ∧
+      ∀ (b : ℝ), 1 ≤ b → b < 3 / 2 → ∀ (c : ℝ), 1 < c → ∃ᶠ (n : ℕ) in Filter.atTop, c ^ b ^ n < ↑(a n)
+Shifted.shifted_denominator_ceiling (a : ℕ → ℕ) (ha : StrictMono a) (ha₂ : 2 ≤ a 0)
+  (h₁ : ∃ q, HasSum (fun n => 1 / ↑(a n)) ↑q) (h₂ : ∃ s, HasSum (fun n => 1 / (↑(a n) - 1)) ↑s) (b : ℝ) (hb : 1 < b)
+  (he : 2 * b ^ 3 = 3 * b ^ 2 + 1) :
+  ¬Filter.Tendsto (fun n => ↑(a n) ^ (1 / b ^ n)) Filter.atTop Filter.atTop ∧
+    (∀ (d : ℝ), b < d → ∃ᶠ (n : ℕ) in Filter.atTop, Real.log ↑(a n) < d ^ n) ∧
+      ∀ (c p : ℝ),
+        0 < c →
+          1 < p →
+            (∀ᶠ (n : ℕ) in Filter.atTop, c * ↑n ^ p ≤ ↑(a n)) → ∃ C, 0 < C ∧ ∀ (n : ℕ), Real.log ↑(a n) ≤ C * b ^ n
+Erdos265.envelope_bound (f : ℕ → ℕ)
+  (attained : ∃ a, Erdos265.IsRationalPairSequence a ∧ ∀ᶠ (n : ℕ) in Filter.atTop, f n ≤ a n) (b : ℝ) (hb : 1 < b)
+  (he : 2 * b ^ 3 = 3 * b ^ 2 + 1) :
+  (∃ C, 0 < C ∧ ∃ᶠ (n : ℕ) in Filter.atTop, ↑(f n) ≤ Real.exp (C * b ^ n)) ∧
+    ∀ (c p : ℝ),
+      0 < c →
+        1 < p →
+          (∀ᶠ (n : ℕ) in Filter.atTop, c * ↑n ^ p ≤ ↑(f n)) →
+            ∃ C, 0 < C ∧ ∀ᶠ (n : ℕ) in Filter.atTop, ↑(f n) ≤ Real.exp (C * b ^ n)
+PASS  Lean accepted valid bounds and first step
+PASS  Lean rejected wrong cubic sign
+PASS  Lean rejected wrong first denominator
+== lake env leanchecker --fresh -v GrowthAudit ==
+replaying GrowthAudit with --fresh
+All commands completed with exit status 0.
+2026-12-20T03:25:16Z

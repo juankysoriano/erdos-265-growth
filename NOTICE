@@ -1,0 +1,23 @@
+Erdős Problem 265 · Growth of denominators in two rational reciprocal sums
+Version 1.0.0 · 20 December 2026
+
+Juan Soriano (@juankysoriano) initiated and leads this project.
+OpenAI Codex (GPT-6) developed the mathematical arguments, formal proofs,
+code and written presentation.
+
+Software in this project is distributed under the Apache License,
+Version 2.0 (LICENSE). The articles, TeX sources and explanatory text are
+licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+
+The statement definition IsRationalPairSequence in lean/Envelope.lean
+comes from the Formal Conjectures file for Erdős problem 265.
+Copyright 2025 The Formal Conjectures Authors.
+Licensed under the Apache License, Version 2.0.
+https://github.com/google-deepmind/formal-conjectures/blob/c72eec9517cac26bdc0d4b90dbf0f00e66e9c852/FormalConjectures/ErdosProblems/265.lean
+This project uses the definition and its docstring, changes the module
+preamble and adds new theorems. The open problem declarations and
+answer placeholders are not included.
+
+Lean and Mathlib are separately licensed dependencies. The articles
+identify prior work. No outside endorsement is implied.

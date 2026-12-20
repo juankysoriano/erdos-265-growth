@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: >-
+  Cite this release as a project led by Juan Soriano (@juankysoriano).
+  OpenAI Codex (GPT-6) developed the mathematical arguments, Lean formalization,
+  code and text. See the contribution statement in the paper.
+title: "Uniform growth and isolated spikes in Erdős Problem 265"
+type: software
+authors:
+  - family-names: Soriano
+    given-names: Juan
+    website: "https://github.com/juankysoriano"
+version: "1.0.0"
+date-released: "2026-12-20"
+repository-code: "https://github.com/juankysoriano/erdos-265-growth"
+url: "https://github.com/juankysoriano/erdos-265-growth/releases/tag/v1.0.0"
+license: Apache-2.0
+abstract: >-
+  Lean proofs of an upper bound for sustained growth of denominators in two
+  rational reciprocal sums and a sequence with prescribed rational targets
+  and simultaneous spikes at all bases below three halves. The article and
+  its TeX source are licensed separately under CC BY 4.0.
+keywords:
+  - Erdős problems
+  - reciprocal sums
+  - Ahmes series
+  - Lean

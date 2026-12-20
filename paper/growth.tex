@@ -1,0 +1,166 @@
+% CC BY 4.0. See the contribution statement on the last page.
+\input{layout.tex}
+\newcommand{\shortname}{Rational targets}
+\hypersetup{pdftitle={Uniform growth and isolated spikes in Erdős Problem 265}}
+\begin{document}
+\startpaper{NOTE I\quad·\quad RATIONAL TARGETS}{Uniform growth and isolated spikes\\in Erdős Problem 265}
+
+\textbf{Abstract.} How fast can a strictly increasing sequence of integers grow if both $\sum 1/a_n$ and $\sum 1/(a_n-1)$ are rational? We give an upper bound on sustained growth using an integer formed from two consecutive denominators. We also construct a single sequence with two prescribed rational sums and arbitrarily high spikes at every base below $3/2$. Both results have proofs in Lean~4. The optimal rates for rational targets remain open.
+
+\section{1\quad Two rates of growth}
+
+Let $2\le a_0<a_1<\cdots$ be integers. Call the sequence \emph{admissible} if
+\begin{equation}\label{sums}
+\sum_{n\ge0}\frac1{a_n}\in\mathbb Q,\qquad
+\sum_{n\ge0}\frac1{a_n-1}\in\mathbb Q,
+\end{equation}
+where both series converge. Put $A_n=\log a_n$, with natural logarithms. A lower bound on $A_n$ for all large $n$ and a lower bound along a subsequence are different questions in \href{https://www.erdosproblems.com/265}{Erdős Problem 265}.
+
+\thm{Theorem 1}Let $\lambda=1.6776506988\ldots$ be the unique root greater than one of
+\[
+  2\lambda^3=3\lambda^2+1.
+\]
+Every admissible sequence satisfies $A_n\le C\lambda^n$ infinitely often for some $C>0$. If $a_n\ge c n^p$ eventually for any fixed $c>0$ and $p>1$, then $A_n=O(\lambda^n)$ over the entire sequence.
+
+In particular $\liminf A_n^{1/n}\le\lambda$, and $a_n^{1/\lambda^n}$ cannot tend to infinity. A violation of the bound $A_n=O(\lambda^n)$ requires $\liminf\log a_n/\log n=1$.
+
+\thm{Theorem 2}There is an admissible sequence with
+\[
+ \sum_{n\ge0}\frac1{a_n}=\frac1{100},\qquad
+ \sum_{n\ge0}\frac1{a_n-1}=\frac1{100}+\frac1{10^{12}},
+\]
+such that for every $1\le b<3/2$ and every $C>0$, there are infinitely many $n$ with $A_n>C b^n$.
+
+\subhead{Example}The first fast step in the construction takes $a=1{,}000{,}001$. The difference of the two remaining sums drops from $10^{-12}$ to $1/(10^{12}\cdot1{,}000{,}001)$. Iterating this step forces rapid growth. Intervening blocks of consecutive integers make the first sum converge to its specified target.
+
+\newpage
+\section{2\quad Three positive integers}
+
+Write $P_i=\sum_{j<i} A_j$ and let $r_i,s_i$ be the tails in~\eqref{sums} starting at index $i$. Fix $i$ and abbreviate $a=a_i$, $b=a_{i+1}$, $c=a_{i+2}$, $r=r_i$ and $s=s_i$. There are positive integers $X,Y$ such that
+\[
+ Xr,\ Ys\in\mathbb Z,\qquad XY\le C_0\exp(2P_i).
+\]
+Take the denominators of the two totals times the respective products of the previous denominators. We need no coprimality. Since $a_j\ge2$, termwise comparison gives
+\[
+ s_i\le2r_i,\qquad 0<s_i-r_i\le s_i/a_i\le r_i s_i .
+\]
+In particular $1\le XY(s-r)\le 2 C_0 e^{2P_i}r_0/a$. This gives the unconditional estimate
+\begin{equation}\label{crude}
+ P_{i+1}\le 3P_i+O(1).
+\end{equation}
+
+The second integer, also used in \href{\kit}{Kitamura's argument}, is $XY(r-s+rs)$. The diagonal terms of $rs$ sum to $s-r$, so the remaining terms have strictly positive sum. Splitting them according to which index exceeds $i$ gives
+\begin{equation}\label{off}
+ 0<r-s+rs\le r_{i+1}s_i+r_i s_{i+1}\le4r_i r_{i+1}.
+\end{equation}
+
+\subhead{The two-denominator polynomial}Consider
+\begin{equation}\label{F}
+\begin{aligned}
+ F={}&4-(2ab+a+b-2)r+(2ab-3a-3b+2)s\\
+     &+(2ab-a-b+1)rs .
+\end{aligned}
+\end{equation}
+Then $XYF$ is integral. Write $u=r_{i+2}$ and $v=s_{i+2}$. Substituting $r=1/a+1/b+u$ and $s=1/(a-1)+1/(b-1)+v$ cancels the constant term. Collecting coefficients gives
+\begin{align*}
+ F={}&(a+b-1)\left(\frac1{a(a-1)}+\frac1{b(b-1)}\right)u\\
+ &+(a-1)(b-1)\left(2+\frac1a+\frac1b\right)(v-u)
+   +(2ab-a-b+1)uv.
+\end{align*}
+Each coefficient is positive. Since $2\le a<b$, they are at most $8b/a^2$, $4ab$ and $2ab$, respectively. Applying $0<v-u\le uv$ and $v\le2u$ gives
+\begin{equation}\label{size}
+ 1\le XYF\le C_0 e^{2P_i}\left(\frac{8b}{a^2}u+12ab\,u^2\right).
+\end{equation}
+\subhead{Finding the coefficients}Set $S=a+b$, $P=ab$ and $H=P-S+1$. Seek $4+mr+ns+trs$ that vanishes at $(S/P,(S-2)/H)$ and has small derivative along $(1,1)$. Taking $t=P+H$ and $n=(2P+S)H/P-tS/P$ makes the coefficient of $v$ equal to $(2P+S)H/P$. This $n$ is integral. Cancellation then gives $m=-(2P+S-2)$. The two derivatives separately can have size $ab$, while their sum has size $O(b/a^2)$.
+
+\newpage
+\section{3\quad From local estimates to a uniform bound}
+
+Assume $B=\sum a_j^{-\eta}<\infty$ for some $\eta<1$. This holds under the polynomial lower bound of Theorem~1 by choosing $1/p<\eta<1$. With $\tau=1-\eta$ we have $r_j\le B e^{-\tau A_j}$. Fix an integer $L\ge4$ large enough that
+\begin{equation}\label{length}
+ 81(1+L/\tau)\le \lambda^{L-3}.
+\end{equation}
+Call $j$ good if $a_j r_j\le B+L$. Set $Q_j=P_j+K$ for a sufficiently large constant $K>0$. Then $Q_{j+1}\le3Q_j$ by~\eqref{crude}. At good $i,i+1$, \eqref{off} gives $1\ll e^{2P_i}/(ab)$, hence $Q_{i+2}\le3Q_i$. At good $i+2$, \eqref{size} gives $1\ll e^{2P_i}(b/(a^2c)+ab/c^2)$. Taking the larger term and logarithms yields
+\begin{equation}\label{local}
+ Q_{i+3}\le\max\left(4Q_i+2Q_{i+2}-3Q_{i+1},\ (Q_i+3Q_{i+2})/2\right).
+\end{equation}
+Each bound on $P$ has a constant error, absorbed by $K$ because each sum of coefficients on the right is greater than one.
+
+\subhead{Four good indices}Put $(w,x,y,z,h)=(Q_i,\ldots,Q_{i+4})$. Apply~\eqref{local} at $i+1$. If $2h>x+3z$, then $h\le4x+2z-3y$. For $2z\le w+3y$ this gives $h\le4x+w$. Otherwise~\eqref{local} at $i$ gives $z\le4w+2y-3x$, whence $h\le8w-2x+y$. Twice this inequality plus the original one gives $3h\le16w+2z-y$. Since $h\le3y$, we obtain
+\[
+ h\le\max\left((x+3z)/2,\ 4x+w,\ (24w+3z)/5\right).
+\]
+All coefficients are nonnegative. Substituting $Q_j=\lambda^j$ gives equality in the first branch and strict bounds in the other two, since $4\lambda+1<\lambda^4$ and $24+3\lambda^3<5\lambda^4$. The polynomial $2u^3-3u^2-1$ increases on $u>1$ and changes sign from $1.677$ to $1.678$. This bracket suffices for both strict bounds. Hence four bounds $Q_j\le M\lambda^j$ propagate one step.
+
+\subhead{Restart after a bad index}If $i\le j\le i+3$ is bad, then $r_j\le L/a_j+B e^{-\tau A_{j+L}}$ forces $\tau A_{j+L}<A_j$. Thus
+\[
+ Q_{j+L}\le Q_j+L A_j/\tau\le (1+L/\tau)Q_{j+1}\le81(1+L/\tau)Q_i.
+\]
+By monotonicity and~\eqref{length}, $Q_i\le M\lambda^i$ supplies four bounds at $j+L-3,\ldots,j+L$. Start with $M$ covering the first four indices. The start of each new window advances by $1$ to $L$ positions. Intervening values cost at most a factor $3^L$, by~\eqref{crude} for $Q$. This proves $A_n\le Q_{n+1}\ll\lambda^n$.
+
+If $A_n\le\lambda^n$ only finitely often, then $a_n\ge n^2$ eventually and the preceding proof applies. This proves the unconditional part of Theorem~1.\proofend
+
+\newpage
+\section{4\quad A construction with prescribed rational sums}
+
+Put $g(a)=1/[a(a-1)]$. Let $x,y$ denote the remaining targets for $\sum 1/a$ and $\sum g(a)$. Start at $x=1/100$, $y=10^{-12}$ and $D=1$. After an operation, $D$ denotes the last integer written. We maintain
+\begin{equation}\label{ready}
+ 0<x\le 1/100,\qquad 0<10^4y\le x^2,\qquad D^2y<1.
+\end{equation}
+
+\subhead{Fast step}Append the smallest integer $a\ge2$ with $g(a)<y$. We have $a\ge11$, $a^2y>1$ and $a>D$. Write $x'=x-1/a$, $y'=y-g(a)$. By minimality $y\le g(a-1)$. Since $g(a)=(1-2/a)g(a-1)$,
+\[
+ 0<y'\le 2y/a\le y/4,\qquad
+ a^2y'\le2ay\le\frac{2a}{(a-1)(a-2)}<1 .
+\]
+Also $1/a<\sqrt y\le x/100$, so $x'>x/2$ and~\eqref{ready} holds again. Put $T(y)=-\log(4y)>0$. As $y'\le2y^{3/2}$ and $a^2y>1$, we obtain
+\begin{equation}\label{fast}
+ T(y')\ge\tfrac32 T(y),\qquad \log a\ge T(y)/2.
+\end{equation}
+
+\subhead{Dense step}Set $k=\lceil x/(4y)\rceil$. Then $x/4\le ky\le x/3$, using $y\le x/10^4$. Hence $kx\ge2500$ and $k^2y\ge625$, so $k>D$. Choose the largest $B$ such that
+\[
+ \sum_{a=k+1}^{B} g(a)=1/k-1/B<y.
+\]
+There is at least one term since $g(k+1)<y$, and $B<2k$ since $ky<1/2$. Append the entire interval $k+1,\ldots,B$. The new residuals satisfy
+\[
+ 0<y'=y-1/k+1/B\le\frac1{B(B+1)},\qquad
+ k(y-y')\le x-x'\le B(y-y').
+\]
+The bounds on the cost in $x$ follow by summing $1/a=(a-1)g(a)$. We have $y'\le 1/k^2\le y/2$, and therefore $x/8\le x-x'\le2x/3$. In particular
+\begin{equation}\label{dense}
+ x/3\le x'\le 7x/8,\qquad Bx'\ge kx/3>100.
+\end{equation}
+Now $B^2y'<1$ implies $10^4y'\le(x')^2$. Both operations preserve~\eqref{ready}, and all terms added are larger than the preceding ones.
+
+\subhead{Computing the endpoint}For the dense step one can compute
+\[
+  B=\ceil{\frac1{1/k-y}}-1 .
+\]
+The subtraction of one is needed even when the fraction is an integer. It ensures a positive residual and lets the next fast step begin strictly beyond $B$.
+
+\newpage
+\section{5\quad Scheduling the spikes}
+
+At stage $j=0,1,\ldots$, let $N$ be the number of terms already written and put $b_j=3/2-1/(j+3)$. Choose $m\ge0$ so that
+\[
+ \left(\frac{3/2}{b_j}\right)^m >
+ \frac{2(j+1)b_j^N}{T(y)} .
+\]
+The starting residual $y$ is positive, and $b_j<3/2$, so such an $m$ exists. Take $m+1$ fast steps. By~\eqref{fast}, the last new term has
+\[
+ \log a_{N+m}\ge \tfrac12(3/2)^m T(y)>(j+1)b_j^{N+m}.
+\]
+Finish the stage with one dense step. The lengths of the prefixes tend to infinity. As $b_j\uparrow3/2$, a single resulting sequence gives the spikes in Theorem~2 simultaneously for every smaller base. By~\eqref{dense}, $x$ tends to zero, hence so does $y$ by~\eqref{ready}. All intermediate residuals are positive and decrease. Telescoping and $1/(a-1)=1/a+g(a)$ give the two exact rational sums.\proofend
+
+\section{6\quad Scope and verification}
+
+\subhead{Bounds in context}\href{\kt}{Kovač and Tao, Corollary 2.9}, the \href{\epad}{Erdős Problem a Day report} and \href{\cam}{Cam's construction} give sustained growth at successively larger bases below $\sqrt{6/5}$, $\sqrt{3/2}$ and $(\sqrt{13}-1)/2$. Theorem~2 concerns a subsequence. It gives no improvement to those sustained lower bounds. \href{\kit}{Kitamura} gives $A_n/2^n\to0$ for arbitrary admissible sequences. \href{\hen}{Henriksson} studies a single difference series under a number-field $abc$ hypothesis. Theorem~1 uses both rational sums and no such hypothesis.
+
+\subhead{Priority}\href{\anand}{Prince Anand, \emph{Growth Ceilings for Rational Shifted Ahmes Series}}, dated 6 December 2026, has a related title. The public record had restricted files and no abstract at our check. We could not compare its theorems with these bounds. We make no priority claim.
+
+\subhead{Formal proofs}The \release{} includes Lean~4 proofs of Theorems~1 and~2 in \formal{Growth}{Growth} and \formal{InfiniteSpikes}{InfiniteSpikes}. The modules \formal{Envelope}{Envelope} and \formal{SpikeBridge}{SpikeBridge} use the exact sequence definition in \href{\fc}{Formal Conjectures}, which permits an initial $1$ and omits that term from the second sum. Dropping the first term reduces the upper bound to our convention. The full classification of attainable growth functions remains open.
+
+\subhead{Contributions}Juan Soriano initiated and directs the project. OpenAI Codex (GPT-6) developed the mathematical arguments, code, formal proofs and text. The checks include separate AI review and kernel replay. No external endorsement or human peer review is claimed.
+
+\end{document}
